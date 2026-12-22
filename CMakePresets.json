@@ -1,0 +1,25 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "sim",
+      "displayName": "Simulator (no hardware)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/sim",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    { "name": "sim", "configurePreset": "sim" }
+  ],
+  "testPresets": [
+    {
+      "name": "sim",
+      "configurePreset": "sim",
+      "output": { "outputOnFailure": true }
+    }
+  ]
+}
