@@ -1,6 +1,6 @@
 # Requirements
 
-Status: **draft 1, not agreed.** Nothing here is a design choice.
+Status: **draft 2, not agreed.** The only decision so far is OD-01: glue first, flux later.
 
 - `TBD` means nobody has given a value yet. Do not fill one in from a guess.
 - `OD-nn` points to the matching line in [open-decisions.md](open-decisions.md).
@@ -13,11 +13,13 @@ Status: **draft 1, not agreed.** Nothing here is a design choice.
 ## 1. Purpose and scope
 
 The machine sits inline between the printer and the pick-and-place machine. It takes a
-board from upstream, finds its position, dispenses adhesive or flux (OD-01) at the
-programmed places, and hands the board downstream.
+board from upstream, finds its position, dispenses adhesive at the programmed places, and
+hands the board downstream. Flux is a later option (OD-01).
 
 In scope: mechanics, electrical, motion and valve control, vision alignment, operator
 software, and board handover with the neighbouring machines.
+
+Not in the prototype: flux. The design shall not rule it out (MAT-05).
 
 Out of scope: TBD (OD-16). Candidates are curing oven, board loader and multi-lane.
 
@@ -26,7 +28,7 @@ Out of scope: TBD (OD-16). Candidates are curing oven, board loader and multi-la
 | Phase | Done when |
 |---|---|
 | S | The simulator runs a full board cycle, including faults, and these requirements are agreed. |
-| P | One valve dispenses on a test board within the accuracy and repeatability targets in section 3. |
+| P | One valve dispenses adhesive on a test board within the accuracy and repeatability targets in section 3. |
 | L | The machine runs unattended in a real line and meets every target in section 3. |
 
 ## 2. Boards and material
@@ -39,11 +41,12 @@ Out of scope: TBD (OD-16). Candidates are curing oven, board loader and multi-la
 | BRD-04 | The machine shall clear components already on the board. | top TBD mm, bottom TBD mm | OD-05 | P | M |
 | BRD-05 | The machine shall hold the board only within the given edge clearance. | TBD mm | OD-05 | P | M |
 | BRD-06 | The machine shall dispense correctly on boards up to the given warp. | TBD mm | OD-05, OD-08 | P | M |
-| BRD-07 | The machine shall not touch or disturb solder paste already printed on the board. | no contact | OD-01 | P | I |
-| MAT-01 | The machine shall dispense the chosen material or materials. | TBD | OD-01, OD-02 | P | T |
+| BRD-07 | The machine shall not touch or disturb solder paste already printed on the board. | no contact | | P | I |
+| MAT-01 | The machine shall dispense the chosen SMT adhesive. | product TBD | OD-02 | P | T |
 | MAT-02 | The machine shall keep the material within its datasheet temperature range. | TBD °C | OD-02 | P | M |
 | MAT-03 | The software shall track material lot, expiry and time since opening, and shall not start a board with expired material. | limits TBD | OD-02 | L | T |
 | MAT-04 | The machine shall detect low and empty material before it causes a missed dispense. | threshold TBD | OD-02, OD-03 | L | T |
+| MAT-05 | The design shall not rule out adding flux later. Known conflicts, such as seals, cleaning, fumes and fire risk, shall be listed at design review. | | OD-17 | P | R |
 
 ## 3. Performance targets
 
